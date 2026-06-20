@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lunar Calendar Lab</title>
+  </head>
+  <body>
+    <main id="app">
+      <section class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Interactive astronomy</p>
+          <h1>Lunar Calendar Lab</h1>
+          <p>
+            Explore why lunar months drift through the solar year, how moonlight changes night by night,
+            and why the Moon does not cross your sky the same way every evening.
+          </p>
+        </div>
+        <div class="control-panel" aria-label="Global simulation controls">
+          <label>
+            Date
+            <input id="dateInput" type="date" />
+          </label>
+          <label>
+            Time
+            <input id="timeInput" type="time" step="900" />
+          </label>
+          <label>
+            Location preset
+            <select id="presetInput">
+              <option value="custom">Custom</option>
+              <option value="seattle">Seattle, USA</option>
+              <option value="honolulu">Honolulu, USA</option>
+              <option value="reykjavik">Reykjavik, Iceland</option>
+              <option value="quito">Quito, Ecuador</option>
+              <option value="sydney">Sydney, Australia</option>
+            </select>
+          </label>
+          <div class="coordinate-row">
+            <label>
+              Latitude
+              <input id="latInput" type="number" min="-80" max="80" step="0.1" />
+            </label>
+            <label>
+              Longitude
+              <input id="lonInput" type="number" min="-180" max="180" step="0.1" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="calendar-strip" aria-live="polite">
+        <div>
+          <span class="metric-label">Lunar day</span>
+          <strong id="moonAge">--</strong>
+        </div>
+        <div>
+          <span class="metric-label">Illumination</span>
+          <strong id="illumination">--</strong>
+        </div>
+        <div>
+          <span class="metric-label">Phase</span>
+          <strong id="phaseName">--</strong>
+        </div>
+        <div>
+          <span class="metric-label">Next marker</span>
+          <strong id="nextMarker">--</strong>
+        </div>
+      </section>
+
+      <section class="viz-grid">
+        <article class="viz-card viz-card--wide">
+          <div class="viz-card__header">
+            <div>
+              <p class="eyebrow">Visualization 1</p>
+              <h2>Earth, Moon, and Sun</h2>
+            </div>
+            <label class="compact-control">
+              Speed
+              <input id="orbitSpeed" type="range" min="0" max="3" step="1" value="1" />
+            </label>
+          </div>
+          <canvas id="orbitCanvas" width="980" height="560" aria-label="Animated orbit diagram"></canvas>
+          <p>
+            A lunar month measures the Moon returning to the same Sun-Earth angle, not simply one loop around Earth.
+            That is why a synodic month is about 29.5 days.
+          </p>
+        </article>
+
+        <article class="viz-card">
+          <div class="viz-card__header">
+            <div>
+              <p class="eyebrow">Visualization 2</p>
+              <h2>Moon phases</h2>
+            </div>
+            <label class="compact-control">
+              Lunar day
+              <input id="phaseSlider" type="range" min="0" max="29.53" step="0.05" />
+            </label>
+          </div>
+          <canvas id="phaseCanvas" width="640" height="520" aria-label="Moon phase visualization"></canvas>
+          <p id="phaseExplainer">
+            Slide through a lunar month to see the bright half rotate into and out of view from Earth.
+          </p>
+        </article>
+
+        <article class="viz-card">
+          <div class="viz-card__header">
+            <div>
+              <p class="eyebrow">Visualization 3</p>
+              <h2>Night-sky path</h2>
+            </div>
+            <label class="compact-control">
+              Compare
+              <select id="compareInput">
+                <option value="1">Tonight + tomorrow</option>
+                <option value="7">Tonight + one week</option>
+                <option value="14">Tonight + two weeks</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="skyCanvas" width="720" height="520" aria-label="Moon path across the night sky"></canvas>
+          <p id="skyExplainer">
+            The path shifts because moonrise moves roughly 50 minutes later each day, while the Moon's declination
+            also wanders north and south along its tilted orbit.
+          </p>
+        </article>
+      </section>
+
+      <section class="sky-lesson" aria-labelledby="skyLessonTitle">
+        <div class="sky-lesson__copy">
+          <p class="eyebrow">Why the path changes</p>
+          <h2 id="skyLessonTitle">The Moon is not sliding across a flat map</h2>
+          <p>
+            The path you see is the result of three moving frames at once: Earth turns under you, your latitude tilts
+            your horizon, and the Moon's orbit carries it north and south of the celestial equator. Change any one of
+            those and the same lunar date can feel completely different in the sky.
+          </p>
+          <div class="explain-steps">
+            <div>
+              <span>1</span>
+              <h3>Your horizon is local</h3>
+              <p>At high latitudes the horizon slices the sky at a steep angle, so the Moon may skim low or stay up for many hours.</p>
+            </div>
+            <div>
+              <span>2</span>
+              <h3>Time rotates the viewpoint</h3>
+              <p>Longitude and clock time decide which way your town is facing as Earth turns through the Moon's direction.</p>
+            </div>
+            <div>
+              <span>3</span>
+              <h3>The Moon wanders north and south</h3>
+              <p>Its tilted orbit changes declination over the month, bending tomorrow's arc away from tonight's arc.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="moon-3d-panel">
+          <div class="moon-3d-panel__header">
+            <div>
+              <p class="eyebrow">Interactive 3D model</p>
+              <h2>Earth, horizon, and Moon direction</h2>
+            </div>
+            <label class="compact-control">
+              Time scrub
+              <input id="earthTimeSlider" type="range" min="-12" max="12" step="0.25" value="0" />
+            </label>
+          </div>
+          <div id="earthMoon3d" class="earth-moon-3d" aria-label="3D Earth and Moon path simulator"></div>
+          <div class="moon-3d-readout" aria-live="polite">
+            <span id="moonAltitude3d">Altitude --</span>
+            <span id="moonDeclination3d">Declination --</span>
+            <span id="moonFacing3d">Facing --</span>
+          </div>
+          <p>
+            Drag the scene to inspect it. The pale disk is your local horizon, the yellow point is your location, and
+            the Moon line turns from blue to amber when it rises above your horizon.
+          </p>
+        </div>
+      </section>
+
+      <section class="learn">
+        <h2>How lunar calendars stay in step</h2>
+        <div class="learn__grid">
+          <div>
+            <h3>Months follow phases</h3>
+            <p>
+              Many lunar calendars begin months near a new crescent. Since 12 lunar months are about 354 days,
+              lunar dates slide earlier through the seasons unless leap months are inserted.
+            </p>
+          </div>
+          <div>
+            <h3>The sky adds local texture</h3>
+            <p>
+              Your latitude changes the Moon's arc, the angle of the crescent, and how long it stays above the horizon.
+              High latitudes can produce especially surprising shallow or steep paths.
+            </p>
+          </div>
+          <div>
+            <h3>Prediction is layered</h3>
+            <p>
+              This lab uses compact astronomical approximations. Real calendars may also consider visibility, weather,
+              terrain, time zones, and community rules.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
